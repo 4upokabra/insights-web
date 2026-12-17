@@ -1,0 +1,71 @@
+{
+  "name": "insights-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "analyze": "ANALYZE=true next build",
+    "gen:api": "openapi-typescript openapi/event-ingest.json -o src/shared/api/ingest.d.ts && openapi-typescript openapi/llm-gateway.json -o src/shared/api/gateway.d.ts",
+    "postinstall": "npm run gen:api",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "1.1.1",
+    "@tanstack/react-query": "5.62.11",
+    "@tanstack/react-table": "8.20.6",
+    "@tanstack/react-virtual": "3.11.2",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.469.0",
+    "next": "15.5.31",
+    "next-auth": "5.0.0-beta.32",
+    "openapi-fetch": "0.13.4",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "recharts": "2.15.4",
+    "server-only": "0.0.1",
+    "tailwind-merge": "2.6.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.2.0",
+    "@next/bundle-analyzer": "15.5.31",
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.5.2",
+    "@types/node": "22.10.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.31",
+    "eslint-config-prettier": "9.1.0",
+    "jsdom": "25.0.1",
+    "openapi-typescript": "7.5.2",
+    "postcss": "8.4.49",
+    "prettier": "3.4.2",
+    "prettier-plugin-tailwindcss": "0.6.9",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.2",
+    "vite-tsconfig-paths": "5.1.4",
+    "vitest": "2.1.8"
+  },
+  "overrides": {
+    "react-is": "19.2.9"
+  }
+}
