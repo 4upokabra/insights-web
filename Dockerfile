@@ -11,7 +11,8 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+# API types are generated (gitignored), so they are not in the build context.
+RUN npm run gen:api && npm run build
 
 # output: 'standalone' -> only the server and the modules it actually imports
 FROM node:20-alpine
