@@ -17,16 +17,6 @@
           "content": {
             "application/json": {
               "schema": {
-                "$defs": {
-                  "EventType": {
-                    "type": "string",
-                    "enum": [
-                      "view",
-                      "click"
-                    ],
-                    "title": "EventType"
-                  }
-                },
                 "properties": {
                   "event_id": {
                     "type": "string",
@@ -34,7 +24,12 @@
                     "title": "Event Id"
                   },
                   "event_type": {
-                    "$ref": "#/$defs/EventType"
+                    "type": "string",
+                    "enum": [
+                      "view",
+                      "click"
+                    ],
+                    "title": "EventType"
                   },
                   "source": {
                     "type": "string",
