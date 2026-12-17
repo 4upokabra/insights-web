@@ -1,0 +1,18 @@
+# Temporary: generates package-lock.json on a runner (no Node on the dev machine).
+name: Lockfile
+on:
+  push:
+    branches: [chore/setup]
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
