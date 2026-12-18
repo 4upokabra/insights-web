@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { getVideoStats } from '../api';
-import ViewsChart from './views-chart';
+import { ViewsChartLazy } from './views-chart-lazy';
 
 /**
  * Async Server Component behind <Suspense>: the page shell and the headline
@@ -15,7 +15,7 @@ export async function ChartSection({ videoId }: { videoId: string }) {
         <CardDescription>Последние 7 дней, UTC</CardDescription>
       </CardHeader>
       <CardContent>
-        {stats ? <ViewsChart series={stats.series} /> : <p>Нет данных за неделю.</p>}
+        {stats ? <ViewsChartLazy series={stats.series} /> : <p>Нет данных за неделю.</p>}
       </CardContent>
     </Card>
   );
