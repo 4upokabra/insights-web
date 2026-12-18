@@ -1,0 +1,20 @@
+# Temporary: runs Prettier on a runner and returns the diff (no Node on the dev machine).
+name: Format
+on:
+  push:
+    branches: [feat/videos-dashboard, feat/chat, perf/lazy-chart, docs/readme]
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prettier --write . && git diff > prettier.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prettier-patch
+          path: prettier.patch

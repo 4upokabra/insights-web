@@ -26,9 +26,37 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npm test -- --passWithNoTests
+      - run: npm test
 
-  build:
+  build-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: |
+          npm run build | tee build-output.txt
+          {
+            echo '### Build output'
+            echo '```'
+            sed -n '/Route (app)/,$p' build-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-and-e2e
+          path: |
+            build-output.txt
+            playwright-report/
+
+  lighthouse:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +66,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.0 autorun
+      - name: Scores
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const runs = JSON.parse(fs.readFileSync(".lighthouseci/manifest.json", "utf8"));
+            const rep = runs.filter(r => r.isRepresentativeRun);
+            console.log("| Страница | Performance | Accessibility | Best practices | SEO |");
+            console.log("|---|---|---|---|---|");
+            for (const r of rep) {
+              const s = r.summary, p = new URL(r.url).pathname;
+              const f = k => Math.round(s[k] * 100);
+              console.log(`| ${p} | ${f("performance")} | ${f("accessibility")} | ${f("best-practices")} | ${f("seo")} |`);
+            }
+          ' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci/
 
   docker:
     runs-on: ubuntu-latest
