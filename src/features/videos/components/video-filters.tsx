@@ -78,10 +78,7 @@ export function VideoFilters({ query, onChange, debounceMs = 300 }: Props) {
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-muted-foreground">Период</span>
-        <Select
-          value={query.hours}
-          onChange={(e) => onChange({ hours: Number(e.target.value) })}
-        >
+        <Select value={query.hours} onChange={(e) => onChange({ hours: Number(e.target.value) })}>
           <option value={24}>24 часа</option>
           <option value={48}>48 часов</option>
           <option value={168}>7 дней</option>

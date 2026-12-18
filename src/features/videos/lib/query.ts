@@ -33,7 +33,10 @@ export function parseVideoQuery(params: RawParams): VideoQuery {
     params instanceof URLSearchParams
       ? Object.fromEntries(params.entries())
       : Object.fromEntries(
-          Object.entries(params).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]),
+          Object.entries(params).map(([key, value]) => [
+            key,
+            Array.isArray(value) ? value[0] : value,
+          ]),
         );
   return videoQuerySchema.parse(entries);
 }

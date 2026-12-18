@@ -17,8 +17,11 @@ describe('mock data behaves like the backend', () => {
 
   it('sorts with NULL ratings last in both directions', () => {
     for (const order of ['asc', 'desc'] as const) {
-      const all = Array.from({ length: 25 }, (_, i) =>
-        mockVideoPage({ ...DEFAULT_QUERY, sort: 'avg_rating', order, size: 200, page: i + 1 }).items,
+      const all = Array.from(
+        { length: 25 },
+        (_, i) =>
+          mockVideoPage({ ...DEFAULT_QUERY, sort: 'avg_rating', order, size: 200, page: i + 1 })
+            .items,
       ).flat();
       expect(all).toHaveLength(5000);
       const ratings = all.map((v) => v.avg_rating);

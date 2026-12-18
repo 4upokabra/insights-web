@@ -21,7 +21,10 @@ const hourFormat = new Intl.DateTimeFormat('ru-RU', {
 });
 
 export default function ViewsChart({ series }: { series: HourlyStat[] }) {
-  const data = series.map((point) => ({ ...point, label: hourFormat.format(new Date(point.hour)) }));
+  const data = series.map((point) => ({
+    ...point,
+    label: hourFormat.format(new Date(point.hour)),
+  }));
   return (
     <div className="h-72 w-full" data-testid="views-chart">
       <ResponsiveContainer width="100%" height="100%">
