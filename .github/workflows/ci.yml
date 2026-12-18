@@ -55,6 +55,10 @@ jobs:
           path: |
             build-output.txt
             playwright-report/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
 
   lighthouse:
     runs-on: ubuntu-latest
@@ -75,7 +79,7 @@ jobs:
             const fs = require("fs");
             const runs = JSON.parse(fs.readFileSync(".lighthouseci/manifest.json", "utf8"));
             const rep = runs.filter(r => r.isRepresentativeRun);
-            console.log("| РЎС‚СЂР°РЅРёС†Р° | Performance | Accessibility | Best practices | SEO |");
+            console.log("| Р РЋРЎвЂљРЎР‚Р В°Р Р…Р С‘РЎвЂ Р В° | Performance | Accessibility | Best practices | SEO |");
             console.log("|---|---|---|---|---|");
             for (const r of rep) {
               const s = r.summary, p = new URL(r.url).pathname;
