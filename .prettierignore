@@ -5,3 +5,5 @@ playwright-report
 test-results
 src/shared/api/*.d.ts
 openapi
+# Docs are hand-formatted (wide tables)
+*.md
