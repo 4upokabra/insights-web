@@ -29,8 +29,12 @@ describe('SSE reader', () => {
   });
 
   it('extracts text deltas and turns error events into exceptions', async () => {
-    const delta = (text: string) => `data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\n`;
-    expect(await collect(readDeltas(streamOf([delta('При'), delta('вет')])))).toEqual(['При', 'вет']);
+    const delta = (text: string) =>
+      `data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\n`;
+    expect(await collect(readDeltas(streamOf([delta('При'), delta('вет')])))).toEqual([
+      'При',
+      'вет',
+    ]);
 
     const failing = streamOf([delta('a'), 'data: {"error":{"message":"upstream died"}}\n\n']);
     await expect(collect(readDeltas(failing))).rejects.toThrow('upstream died');

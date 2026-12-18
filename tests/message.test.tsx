@@ -8,7 +8,9 @@ describe('Message', () => {
     const { answer, citations } = mockAsk('отпуск');
     render(<Message message={{ id: '1', role: 'assistant', content: answer, citations }} />);
 
-    const sources = within(screen.getByRole('list', { name: 'Источники' })).getAllByRole('listitem');
+    const sources = within(screen.getByRole('list', { name: 'Источники' })).getAllByRole(
+      'listitem',
+    );
     expect(sources).toHaveLength(2);
     expect(sources[0]).toHaveTextContent('Ежегодный отпуск');
     expect(sources[0]).not.toHaveClass('opacity-60');
