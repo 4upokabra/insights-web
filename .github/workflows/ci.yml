@@ -75,19 +75,20 @@ jobs:
             const fs = require("fs");
             const runs = JSON.parse(fs.readFileSync(".lighthouseci/manifest.json", "utf8"));
             const rep = runs.filter(r => r.isRepresentativeRun);
-            console.log("| Страница | Performance | Accessibility | Best practices | SEO |");
+            console.log("| РЎС‚СЂР°РЅРёС†Р° | Performance | Accessibility | Best practices | SEO |");
             console.log("|---|---|---|---|---|");
             for (const r of rep) {
               const s = r.summary, p = new URL(r.url).pathname;
               const f = k => Math.round(s[k] * 100);
               console.log(`| ${p} | ${f("performance")} | ${f("accessibility")} | ${f("best-practices")} | ${f("seo")} |`);
             }
-          ' >> "$GITHUB_STEP_SUMMARY"
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse
           path: .lighthouseci/
+          include-hidden-files: true
 
   docker:
     runs-on: ubuntu-latest
