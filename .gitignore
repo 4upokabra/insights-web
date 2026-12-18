@@ -10,3 +10,4 @@ test-results/
 # generated from openapi/*.json by `npm run gen:api` (postinstall)
 src/shared/api/*.d.ts
 .lighthouseci/
+screenshots/
