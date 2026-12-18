@@ -166,7 +166,8 @@ export function VideosTable({ initialQuery, initialData }: Props) {
               <tr key={group.id}>
                 {group.headers.map((header) => {
                   const sorted = header.column.getIsSorted();
-                  const Icon = sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown;
+                  const Icon =
+                    sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown;
                   return (
                     <th key={header.id} className="h-10 px-3 text-left font-medium">
                       {header.column.getCanSort() ? (
@@ -174,7 +175,9 @@ export function VideosTable({ initialQuery, initialData }: Props) {
                           type="button"
                           onClick={header.column.getToggleSortingHandler()}
                           className="inline-flex items-center gap-1 hover:text-foreground"
-                          aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : 'none'}
+                          aria-sort={
+                            sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : 'none'
+                          }
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           <Icon className="h-3.5 w-3.5" aria-hidden />
